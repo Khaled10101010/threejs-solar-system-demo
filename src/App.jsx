@@ -1,14 +1,16 @@
 import {Canvas} from "@react-three/fiber";
 import Sun from "./components/sun.jsx";
-import {OrbitControls} from "@react-three/drei";
+import {OrbitControls, Stars} from "@react-three/drei";
 import {useState} from "react";
 import Planet from "./components/planet.jsx";
-import * as THREE from "three";
+import './App.css';
+import AnimationController from "./components/AnimationController.jsx";
+import Saturn from "./components/Saturn.jsx";
 
 function App() {
 
     const [elapsed, setElapsed] = useState(0);
-    const [isPaused, setIsPaused] = useState(true);
+    const [isPaused, setIsPaused] = useState(false);
 
 
     const planets = [
@@ -22,10 +24,16 @@ function App() {
 
   return(
       <>
-          <button onClick={() => setIsPaused((p) => !p)}>
-              {isPaused ? "Resume" : "Pause"}
+          <button className='pausebutton' onClick={() => setIsPaused((p) => !p)}>
+              <img
+                  src={isPaused ? "/play-buttton.png" : "/pause.png"}
+                  alt={isPaused ? "Resume" : "Pause"}
+                  width="24px"
+                  height="24px"
+              />
           </button>
           <Canvas camera={{ position: [0, 10, 20], fov: 45 }}>
+              <AnimationController isPaused={isPaused} setElapsed={setElapsed} />
               <ambientLight intensity={0.4}/>
               <directionalLight position={[5,5,5]} intensity={1.4}/>
               <Sun/>
@@ -38,9 +46,10 @@ function App() {
                    speed={planet.speed}
                    elapsed={elapsed}
                    isPaused={isPaused}
-
                   />
               ))}
+              <Saturn elapsed={elapsed} isPaused={isPaused} />
+              <Stars/>
               <OrbitControls
                   enablePan={true}
                   enableRotate={true}

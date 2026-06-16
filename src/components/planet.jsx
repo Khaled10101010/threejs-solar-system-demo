@@ -9,11 +9,11 @@ const Planet = ({name,distance,speed,elapsed,isPaused,radius}) => {
 
     useFrame((state,delta)=>{
         if (isPaused) return;
-        meshRef.current.rotation.y += delta * distance;
+        meshRef.current.rotation.y += delta * 0.8;
 
         const angle =elapsed *speed;
-        meshRef.current.position.x += Math.sin(angle) * distance;
-        meshRef.current.position.z += Math.cos(angle) * distance;
+        meshRef.current.position.x = Math.sin(angle) * distance;
+        meshRef.current.position.z = Math.cos(angle) * distance;
     })
     return (
         <mesh ref={meshRef}  position={[distance, 0, 0]}>
